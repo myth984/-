@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2025年度颜天昊工作总结</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./echarts.min.js"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap");
+      body {
+        font-family: "Noto Sans SC", sans-serif;
+        background-color: #f3f4f6;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <!-- 顶部 Hero 区域 -->
+    <div
+      class="bg-gradient-to-r from-slate-800 to-blue-900 text-white py-12 px-4 shadow-lg"
+    >
+      <div class="container mx-auto max-w-5xl">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-6 md:mb-0">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">
+              2025年度技术工作总结
+            </h1>
+            <p class="text-blue-200 text-lg">从零搭建全栈业务系统</p>
+          </div>
+          <div
+            class="text-center md:text-right bg-white/10 p-4 rounded-lg backdrop-blur-sm"
+          >
+            <p class="text-sm text-blue-200">年度处理需求总数</p>
+            <p class="text-4xl font-bold text-yellow-400">
+              121 <span class="text-sm text-white font-normal">个</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 核心数据概览 (已修改) -->
+    <div class="container mx-auto max-w-5xl px-4 -mt-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- 卡片 1: 爬虫数据 (保持不变) -->
+        <div
+          class="bg-white p-4 rounded-lg shadow-md border-b-4 border-blue-500 hover:transform hover:-translate-y-1 transition-transform"
+        >
+          <div class="text-gray-500 text-xs mb-1">招标信息爬取</div>
+          <div class="text-2xl font-bold">23,641</div>
+          <div class="text-xs text-green-600 mt-1">
+            <i class="fas fa-globe"></i> 覆盖全球52个组织
+          </div>
+        </div>
+
+        <!-- 卡片 2: AI能力 (保持不变) -->
+        <div
+          class="bg-white p-4 rounded-lg shadow-md border-b-4 border-indigo-500 hover:transform hover:-translate-y-1 transition-transform"
+        >
+          <div class="text-gray-500 text-xs mb-1">AI 智能解析</div>
+          <div class="text-2xl font-bold">4,952</div>
+          <div class="text-xs text-indigo-600 mt-1">
+            <i class="fas fa-brain"></i> 翻译标题 3.5万+
+          </div>
+        </div>
+
+        <!-- 卡片 3: 会员数 (独立展示) -->
+        <div
+          class="bg-white p-4 rounded-lg shadow-md border-b-4 border-emerald-500 hover:transform hover:-translate-y-1 transition-transform"
+        >
+          <div class="text-gray-500 text-xs mb-1">平台注册会员</div>
+          <div class="text-2xl font-bold">104</div>
+          <div class="text-xs text-emerald-600 mt-1">
+            <i class="fas fa-user-check"></i> 核心用户资产
+          </div>
+        </div>
+
+        <!-- 卡片 4: 历史数据 (替换原邮件推送) -->
+        <div
+          class="bg-white p-4 rounded-lg shadow-md border-b-4 border-orange-500 hover:transform hover:-translate-y-1 transition-transform"
+        >
+          <div class="text-gray-500 text-xs mb-1">提交代码次数</div>
+          <div class="text-2xl font-bold">918</div>
+          <div class="text-xs text-orange-600 mt-1">
+            <i class="fas fa-database"></i>全年码力爆表
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto max-w-5xl px-4 py-8 space-y-8">
+      <!-- 系统架构图展示 -->
+      <section class="bg-white rounded-xl shadow-sm p-6">
+        <h2 class="text-xl font-bold border-l-4 border-blue-600 pl-3 mb-6">
+          系统功能组织架构
+        </h2>
+        <div
+          class="w-full bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center p-4"
+        >
+          <!-- 请替换图片文件 -->
+          <img
+            src="./function.png"
+            alt="系统架构图"
+            class="max-w-full h-auto rounded shadow-lg"
+            onerror="this.src='https://via.placeholder.com/800x400?text=请放入图片文件:structure.png';this.style.opacity=0.5"
+          />
+        </div>
+        <p class="text-center text-sm text-gray-500 mt-2">
+          涵盖企业微信、爬虫、AI解析、后台管理及外部接口同步的全链路架构
+        </p>
+      </section>
+
+      <!-- 图表区域 -->
+      <section class="grid md:grid-cols-1 gap-6">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <h3 class="font-bold text-gray-700 mb-4">每日筛标数据趋势</h3>
+          <div class="relative h-64 w-full">
+            <div id="chartScreening" class="w-full h-full"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 详细工作内容 -->
+
+      <!-- 1. 爬虫与AI解析 -->
+      <section>
+        <div class="flex items-center mb-4">
+          <div
+            class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3"
+          >
+            <i class="fas fa-spider"></i>
+          </div>
+          <h2 class="text-xl font-bold text-gray-800">数据采集与AI解析</h2>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div class="p-6 grid md:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-bold text-gray-700 mb-3 border-b pb-2">
+                爬虫系统 (03.20 上线)
+              </h4>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex justify-between">
+                  <span
+                    ><i class="fas fa-check text-green-500 mr-2"></i
+                    >招标信息总数</span
+                  >
+                  <span class="font-bold">23,641</span>
+                </li>
+                <li class="flex justify-between pl-6">
+                  <span>UN系统</span> <span>23,194</span>
+                </li>
+                <li class="flex justify-between pl-6">
+                  <span>非UN系统</span> <span>447</span>
+                </li>
+                <li class="flex justify-between">
+                  <span
+                    ><i class="fas fa-sitemap text-gray-400 mr-2"></i
+                    >覆盖组织</span
+                  >
+                  <span>52 个</span>
+                </li>
+                <li class="mt-2 text-xs text-gray-500 bg-gray-50 p-2 rounded">
+                  从2025-03-20开始持续运行，并在05.30增加了结标日期变化自动通知功能。
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-700 mb-3 border-b pb-2">
+                AI 解析 (07.10 上线)
+              </h4>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex justify-between">
+                  <span
+                    ><i class="fas fa-robot text-purple-500 mr-2"></i>AI
+                    解析标书</span
+                  >
+                  <span class="font-bold">4,952 份</span>
+                </li>
+                <li class="flex justify-between">
+                  <span
+                    ><i class="fas fa-language text-purple-500 mr-2"></i
+                    >标题自动翻译</span
+                  >
+                  <span class="font-bold">35,224 条</span>
+                </li>
+                <li class="flex justify-between">
+                  <span
+                    >
+                    <i class="fas fa-light fa-robot text-lime-500 mr-2"></i
+                    >AI解析标书2.0</span
+                  >
+                  <span class="font-bold">预计12月底上线</span>
+                </li>
+                <li class="mt-2 text-xs text-gray-500 bg-gray-50 p-2 rounded">
+                  利用LLM技术，提取关键内容，与实现非结构化文档的自动化入库。
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 后台管理与业务流 -->
+      <section>
+        <div class="flex items-center mb-4">
+          <div
+            class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3"
+          >
+            <i class="fas fa-server"></i>
+          </div>
+          <h2 class="text-xl font-bold text-gray-800">后台管理与业务流</h2>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- 客户资源管理 -->
+            <div class="space-y-4">
+              <div class="bg-gray-50 p-4 rounded border-l-4 border-indigo-400">
+                <h5 class="font-bold text-indigo-700 text-sm mb-2">
+                  客户资源管理
+                </h5>
+                <div class="text-sm space-y-2 text-gray-700">
+                  <div class="flex justify-between">
+                    <span>平台会员</span> <span class="font-bold">104</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>UNGM账号</span> <span class="font-bold">62</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>客户信息</span> <span class="font-bold">113</span>
+                  </div>
+                  <hr class="border-gray-200" />
+                  <div class="text-xs text-gray-500 pt-1">
+                    包含完整的信息维护与资料管理功能
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 核心业务流程 -->
+            <div class="space-y-4">
+              <div class="bg-gray-50 p-4 rounded border-l-4 border-blue-400">
+                <h5 class="font-bold text-blue-700 text-sm mb-2">
+                  核心业务流程
+                </h5>
+                <ul class="text-xs space-y-2 text-gray-600">
+                  <li>
+                    <span class="font-bold">04.27</span> 快速评估功能 (37条记录)
+                  </li>
+                  <li><span class="font-bold">07.10</span> 每日筛标流程上线</li>
+                  <li>
+                    <span class="font-bold">10.10</span> 招标文件上传/审核流程
+                  </li>
+                  <li>
+                    <span class="font-bold">10.29</span> 项目进度管理(updating...)
+                  </li>
+                  <li><span class="font-bold">11.19</span> 客户报价功能</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 数据增值服务 -->
+            <div class="space-y-4">
+              <div class="bg-gray-50 p-4 rounded border-l-4 border-orange-400">
+                <h5 class="font-bold text-orange-700 text-sm mb-2">
+                  协同管理服务
+                </h5>
+                <ul class="text-xs space-y-2 text-gray-600">
+                  <li>
+                    <span class="font-bold">历史匹配 (10.16)</span><br />
+                    <span class="text-gray-500"
+                      >招标: 30,880 | 中标: 4,822</span
+                    >
+                  </li>
+                  <li>
+                    <span class="font-bold">外部同步 (10.16)</span><br />
+                    <span class="text-gray-500"
+                      >同步至Made in China (36次)</span
+                    >
+                  </li>
+                  <li>
+                    <span class="font-bold">交互优化</span><br />
+                    <span class="text-gray-500"
+                      >自建邮箱(48个地址) / 评论(49条)</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 宣传与工具 -->
+      <section class="grid md:grid-cols-2 gap-6">
+        <!-- 宣传类 -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div
+              class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mr-3"
+            >
+              <i class="fas fa-bullhorn"></i>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">营销与触达</h2>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm p-6 h-full">
+            <ul class="space-y-4">
+              <li class="relative pl-4 border-l-2 border-orange-200">
+                <div class="text-xs font-bold text-orange-500 mb-1">05.30</div>
+                <div class="font-bold text-sm text-gray-800">
+                  邮件自动化推送
+                </div>
+                <div class="text-xs text-gray-500 mt-1">
+                  基于注册编码精准匹配。累计推送 6,824 次，覆盖 16,336 个标书。
+                </div>
+              </li>
+              <li class="relative pl-4 border-l-2 border-orange-200">
+                <div class="text-xs font-bold text-orange-500 mb-1">
+                  06.11 - 07.24
+                </div>
+                <div class="font-bold text-sm text-gray-800">
+                  门户网站与内容建设
+                </div>
+                <div class="text-xs text-gray-500 mt-1">
+                  官网首页上线，新闻模块发布33条动态，各渠道推广页建设完成。
+                </div>
+              </li>
+              <li class="relative pl-4 border-l-2 border-orange-200">
+                <div class="text-xs font-bold text-orange-500 mb-1">12.03</div>
+                <div class="font-bold text-sm text-gray-800">每日精选推送</div>
+                <div class="text-xs text-gray-500 mt-1">
+                  精细化运营工具上线。
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 工具类 -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div
+              class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center mr-3"
+            >
+              <i class="fas fa-toolbox"></i>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">效率工具集</h2>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm p-6 h-full">
+            <div class="grid grid-cols-1 gap-4">
+              <div class="flex items-start bg-green-50 p-3 rounded">
+                <i class="fab fa-weixin text-green-600 mt-1 mr-3"></i>
+                <div>
+                  <p class="text-sm font-bold text-gray-700">
+                    企微互通 (05.07)
+                  </p>
+                  <p class="text-xs text-gray-500">
+                    打通网站与企业微信消息链路
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start bg-gray-50 p-3 rounded">
+                <i class="fas fa-file-pdf text-red-500 mt-1 mr-3"></i>
+                <div>
+                  <p class="text-sm font-bold text-gray-700">
+                    智能盖章 (07.04)
+                  </p>
+                  <p class="text-xs text-gray-500">
+                    PDF自动盖章 + 模拟扫描件生成
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start bg-blue-50 p-3 rounded">
+                <i class="fas fa-file-word text-blue-600 mt-1 mr-3"></i>
+                <div>
+                  <p class="text-sm font-bold text-gray-700">
+                    文档脱敏 (11.17)
+                  </p>
+                  <p class="text-xs text-gray-500">
+                    Office文件作者随机修改工具
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start bg-purple-50 p-3 rounded">
+                <i class="fas fa-globe text-purple-600 mt-1 mr-3"></i>
+                <div>
+                  <p class="text-sm font-bold text-gray-700">
+                    Quantum注册 (11.10)
+                  </p>
+                  <p class="text-xs text-gray-500">标准化收集用户资料完成注册Quantum</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-center text-gray-400 text-sm py-8 mt-4 border-t">
+        <p>颜天昊 | 2025 年度工作总结</p>
+      </div>
+    </div>
+
+    <!-- 图表脚本 -->
+    <script>
+      const chart1 = echarts.init(document.getElementById("chartScreening"));
+
+      // 1. 每日筛标 - 柱状图
+      const date = [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+      ];
+
+      const option = {
+        xAxis: {
+          type: "category",
+          data: date,
+        },
+        grid: {
+          containLabel: false,
+          left: 0,
+          right: '10%', // 只把右边留 15%，其余三边贴边
+          top: "10%",
+          bottom: 0,
+        },
+        legend: {
+          data: [
+            "总发标数",
+            "初筛保留数",
+            "重点跟踪未放弃数",
+            "初筛/总发标",
+            "重点跟踪/初筛",
+            "重点跟踪/总发标",
+          ],
+          selected: {
+            总发标数: true,
+            初筛保留数: true,
+            重点跟踪未放弃数: true,
+            "初筛/总发标": false,
+            "重点跟踪/初筛": false,
+            "重点跟踪/总发标": false,
+          },
+          top: 0,
+        },
+        tooltip: {
+          trigger: "axis",
+        },
+        yAxis: [
+          {
+            type: "value",
+          },
+          {
+            type: "value",
+          },
+        ],
+        series: [
+          {
+            data: [
+              1711, 2124, 2099, 2334, 2481, 2299, 2921, 2643, 2571, 2956, 2653,
+              1328,
+            ],
+            type: "line",
+            name: "总发标数",
+            symbol: "none",
+            markLine: {
+              data: [{ type: "average", name: "平均值" }],
+            },
+          },
+          {
+            data: [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              684,
+              877,
+              922,
+              946,
+              1027,
+              541,
+            ],
+            type: "line",
+            name: "初筛保留数",
+            symbol: "none",
+            markLine: {
+              data: [{ type: "average", name: "平均值" }],
+            },
+          },
+          {
+            data: [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              99,
+              168,
+              209,
+              179,
+              154,
+              110,
+            ],
+            type: "line",
+            name: "重点跟踪未放弃数",
+            symbol: "none",
+            markLine: {
+              data: [{ type: "average", name: "平均值" }],
+            },
+          },
+          {
+            data: [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.2342,
+              0.3318,
+              0.3586,
+              0.32,
+              0.3871,
+              0.4074,
+            ],
+            type: "line",
+            name: "初筛/总发标",
+            symbol: "none",
+            yAxisIndex: 1,
+            tooltip: {
+              valueFormatter: function (value) {
+                return (value * 100).toFixed(2) + "%";
+              },
+            },
+            markLine: {
+              data: [{ type: "average", name: "平均值" }],
+            },
+          },
+          {
+            data: [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.1447,
+              0.1916,
+              0.2267,
+              0.1892,
+              0.15,
+              0.2033,
+            ],
+            type: "line",
+            name: "重点跟踪/初筛",
+            symbol: "none",
+            yAxisIndex: 1,
+            tooltip: {
+              valueFormatter: function (value) {
+                return (value * 100).toFixed(2) + "%";
+              },
+            },
+            markLine: {
+              data: [{ type: "average", name: "平均值" }],
+            },
+          },
+          {
+            data: [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              0.03389,
+              0.06356,
+              0.08129,
+              0.06055,
+              0.05805,
+              0.08283,
+            ],
+            type: "line",
+            name: "重点跟踪/总发标",
+            symbol: "none",
+            yAxisIndex: 1,
+            tooltip: {
+              valueFormatter: function (value) {
+                return (value * 100).toFixed(2) + "%";
+              },
+            },
+            markLine: {
+              data: [{ type: "average", name: "平均值" }],
+            },
+          },
+        ],
+      };
+
+      chart1.setOption(option);
+    </script>
+  </body>
+</html>
